@@ -190,6 +190,7 @@ class AlertAnalysis:
         
         fig = make_subplots(
             rows=1, cols=2,
+            specs=[[{"type": "xy"}, {"type": "pie"}]],
             subplot_titles=('预警类型分布', '预警等级分布')
         )
         
