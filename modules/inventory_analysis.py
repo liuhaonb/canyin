@@ -381,7 +381,7 @@ class InventoryAnalysis:
         
         st.markdown("---")
         
-        st.subheader('⚠️ 库存预警明细")
+        st.subheader('⚠️ 库存预警明细')
         urgent_items = self.urgent_items_table()
         
         if len(urgent_items) > 0:
@@ -402,7 +402,7 @@ class InventoryAnalysis:
         
         st.markdown("---")
         
-        st.subheader('📋 库存数据明细")
+        st.subheader('📋 库存数据明细')
         with st.expander("查看详细数据"):
             latest_date = self.inventory_data['date'].max()
             latest_data = self.inventory_data[self.inventory_data['date'] == latest_date]

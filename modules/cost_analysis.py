@@ -448,7 +448,7 @@ class CostAnalysis:
         
         st.markdown("---")
         
-        st.subheader('📋 成本数据明细")
+        st.subheader('📋 成本数据明细')
         with st.expander("查看详细数据"):
             display_cols = [
                 'date', 'store_name', 'total_revenue', 'total_cost',

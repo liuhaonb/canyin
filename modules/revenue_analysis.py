@@ -24,7 +24,7 @@ class RevenueAnalysis:
         previous_data = self.revenue_data[self.revenue_data['date'] == previous_date]
         
         prev_total = previous_data['actual_revenue'].sum()
-        growth_rate = ((total_revenue - prev_total) / prev_total if prev_total > 0 else 0
+        growth_rate = ((total_revenue - prev_total) / prev_total) if prev_total > 0 else 0
         
         return {
             'total_revenue': total_revenue,
@@ -284,7 +284,13 @@ class RevenueAnalysis:
         hourly_cols = [f'hourly_revenue_{hour:02d}' for hour in range(6, 24)]
         
         hourly_revenue = self.revenue_data[hourly_cols].sum()
-        hourly_revenue.index = [f'{int(hour.split("_")[2]}:00' for hour in hourly_cols]
+        
+        def format_hour(col_name):
+            parts = col_name.split('_')
+            hour_num = int(parts[2])
+            return f'{hour_num:02d}:00'
+        
+        hourly_revenue.index = [format_hour(hour) for hour in hourly_cols]
         hourly_revenue = hourly_revenue.reset_index()
         hourly_revenue.columns = ['hour', 'revenue']
         
@@ -450,7 +456,7 @@ class RevenueAnalysis:
         
         st.markdown("---")
         
-        st.subheader('📋 营收数据详情数据明细")
+        st.subheader('📋 营收数据明细')
         with st.expander("查看详细数据"):
             display_cols = [
                 'date', 'store_name', 'total_revenue', 'actual_revenue',

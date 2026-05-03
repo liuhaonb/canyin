@@ -283,7 +283,13 @@ class CustomerFlowAnalysis:
         hourly_cols = [f'hourly_traffic_{hour:02d}' for hour in range(6, 24)]
         
         hourly_traffic = self.flow_data[hourly_cols].sum()
-        hourly_traffic.index = [f'{int(hour.split("_")[2])}:00' for hour in hourly_cols]
+        
+        def format_hour(col_name):
+            parts = col_name.split('_')
+            hour_num = int(parts[2])
+            return f'{hour_num:02d}:00'
+        
+        hourly_traffic.index = [format_hour(hour) for hour in hourly_cols]
         hourly_traffic = hourly_traffic.reset_index()
         hourly_traffic.columns = ['hour', 'traffic']
         
@@ -513,7 +519,7 @@ class CustomerFlowAnalysis:
         
         st.markdown("---")
         
-        st.subheader('📋 客流数据明细")
+        st.subheader('📋 客流数据明细')
         with st.expander("查看详细数据"):
             display_cols = [
                 'date', 'store_name', 'foot_traffic', 'customer_count',
