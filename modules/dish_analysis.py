@@ -473,7 +473,7 @@ class DishAnalysis:
         
         st.markdown("---")
         
-        st.subheader('📋 菜品数据明细")
+        st.subheader('📋 菜品数据明细')
         with st.expander("查看详细数据"):
             display_cols = [
                 'dish_name', 'category', 'price', 'cost', 'gross_margin',

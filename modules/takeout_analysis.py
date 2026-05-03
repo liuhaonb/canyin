@@ -484,7 +484,7 @@ class TakeoutAnalysis:
         
         st.markdown("---")
         
-        st.subheader('📋 外卖订单明细")
+        st.subheader('📋 外卖订单明细')
         with st.expander("查看详细数据"):
             display_cols = [
                 'order_id', 'order_date', 'order_hour', 'store_name', 'platform',

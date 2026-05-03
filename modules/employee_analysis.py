@@ -411,7 +411,7 @@ class EmployeeAnalysis:
         
         st.markdown("---")
         
-        st.subheader('📋 员工数据明细")
+        st.subheader('📋 员工数据明细')
         with st.expander("查看详细数据"):
             display_cols = [
                 'employee_name', 'position', 'store_name', 'hire_date', 'work_years',

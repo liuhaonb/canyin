@@ -444,7 +444,7 @@ class MemberAnalysis:
         
         st.markdown("---")
         
-        st.subheader('📋 会员数据明细")
+        st.subheader('📋 会员数据明细')
         with st.expander("查看详细数据"):
             display_cols = [
                 'member_id', 'member_name', 'member_level', 'gender', 'age_group',
